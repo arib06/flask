@@ -94,5 +94,20 @@ def test_log_view_exception(app, client):
     assert rv.status_code == 500
     assert rv.data
     err = stream.getvalue()
-    assert "Exception on / [GET]" in err
+    assert "Exception on '/' [GET]" in err
     assert "Exception: test" in err
+
+
+def test_log_view_exception_quotes_path(app, client):
+    @app.route("/<name>")
+    def index(name):
+        raise Exception("test")
+
+    app.testing = False
+    stream = StringIO()
+    # A WSGI server percent-decodes the path, so it can contain a newline.
+    rv = client.get("/x%0aERROR%20in%20app:%20forged", errors_stream=stream)
+    assert rv.status_code == 500
+    err = stream.getvalue()
+    assert "\nERROR in app: forged" not in err
+    assert "Exception on '/x\\nERROR in app: forged' [GET]" in err

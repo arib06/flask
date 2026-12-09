@@ -984,10 +984,15 @@ class Flask(App):
             Takes ``ctx: AppContext`` as the first parameter. The old signature
             is deprecated and will not be supported in Flask 4.0.
 
+        .. versionchanged:: 3.2
+            The path is quoted in the message, so that control characters in
+            it cannot forge extra log lines.
+
         .. versionadded:: 0.8
         """
         self.logger.error(
-            f"Exception on {ctx.request.path} [{ctx.request.method}]", exc_info=exc_info
+            f"Exception on {ctx.request.path!r} [{ctx.request.method}]",
+            exc_info=exc_info,
         )
 
     def dispatch_request(self, ctx: AppContext) -> ft.ResponseReturnValue:

@@ -30,6 +30,9 @@ Unreleased
     of only lower case file extensions. :pr:`6012`
 -   Fix parsing IPv6 with port in ``run`` and the test client. :pr:`6096`
 -   Add ``app.query`` route decorator for the HTTP QUERY method.
+-   ``Flask.log_exception`` quotes the request path in the log message. A
+    path containing control characters could otherwise forge extra lines in
+    the application log.
 
 
 Version 3.1.3
