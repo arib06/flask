@@ -422,6 +422,17 @@ def test_session_secret_key_fallbacks(app, client) -> None:
     assert client.get().json == {"a": 1}
 
 
+@pytest.mark.parametrize("fallbacks", ["-1 key", b"-1 key"])
+def test_session_secret_key_fallbacks_string(app, fallbacks) -> None:
+    # A string would be iterated as a list of single-character keys, making
+    # each character a valid signing key.
+    app.secret_key = "0 key"
+    app.config["SECRET_KEY_FALLBACKS"] = fallbacks
+
+    with pytest.raises(TypeError, match="must be a list of keys"):
+        app.session_interface.get_signing_serializer(app)
+
+
 def test_session_expiration(app, client):
     permanent = True
 

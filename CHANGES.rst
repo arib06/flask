@@ -30,6 +30,9 @@ Unreleased
     of only lower case file extensions. :pr:`6012`
 -   Fix parsing IPv6 with port in ``run`` and the test client. :pr:`6096`
 -   Add ``app.query`` route decorator for the HTTP QUERY method.
+-   ``SECRET_KEY_FALLBACKS`` raises ``TypeError`` if it is a string instead
+    of a list of keys. A string was iterated as a list of single-character
+    keys, each of which could unsign the session cookie.
 
 
 Version 3.1.3

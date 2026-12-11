@@ -142,6 +142,9 @@ The following configuration values are used internally by Flask:
 
     Default: ``None``
 
+    .. versionchanged:: 3.2
+        A string is rejected, the value must be a list of keys.
+
     .. versionadded:: 3.1
 
 .. py:data:: SESSION_COOKIE_NAME
